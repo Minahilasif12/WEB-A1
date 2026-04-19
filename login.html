@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PulseOps Admin | Login</title>
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <script>
+      (function () {
+        try {
+          var settings = JSON.parse(localStorage.getItem("adminSettings") || "{}");
+          if (settings.darkMode) {
+            document.documentElement.classList.add("dark-mode");
+          }
+        } catch (error) {
+          console.warn("Theme could not be loaded", error);
+        }
+      })();
+    </script>
+  </head>
+  <body class="page-bg auth-page auth-login">
+    <main class="auth-wrap">
+      <section class="auth-card">
+        <div class="auth-grid">
+          <div class="auth-panel">
+            <h1>Welcome Back</h1>
+            <p>
+              Sign in with the account you created to continue managing your dashboard.
+            </p>
+            <ul>
+              <li>Quick access to your workspace</li>
+              <li>Personalized overview after sign in</li>
+              <li>Seamless navigation to your dashboard</li>
+            </ul>
+          </div>
+          <div class="auth-form-panel">
+            <p class="auth-return-link"><a href="index.html">Back to landing page</a></p>
+            <h2>User Login</h2>
+            <form id="loginForm" novalidate>
+              <div class="form-group">
+                <label for="email" class="form-label">Email</label>
+                <input id="email" name="email" type="email" class="form-control" placeholder="you@example.com" />
+              </div>
+              <div class="form-group">
+                <label for="password" class="form-label">Password</label>
+                <input id="password" name="password" type="password" class="form-control" placeholder="Enter password" />
+              </div>
+              <button type="submit" class="btn btn-primary">Login</button>
+              <p class="feedback hidden" id="loginFeedback"></p>
+            </form>
+            <p class="auth-footer">
+              No account yet?
+              <a href="signup.html" class="btn-link">Create one here</a>
+            </p>
+            <div class="auth-helper">
+              First time here? Create your account and then sign in.
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="assets/js/login.js"></script>
+  </body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PulseOps Admin | Signup</title>
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <script>
+      (function () {
+        try {
+          var settings = JSON.parse(localStorage.getItem("adminSettings") || "{}");
+          if (settings.darkMode) {
+            document.documentElement.classList.add("dark-mode");
+          }
+        } catch (error) {
+          console.warn("Theme could not be loaded", error);
+        }
+      })();
+    </script>
+  </head>
+  <body class="page-bg auth-page auth-signup">
+    <main class="auth-wrap">
+      <section class="auth-card">
+        <div class="auth-grid">
+          <div class="auth-panel">
+            <h1>Create an Account</h1>
+            <p>
+              "By using this dashboard, your team saves time by working on the right data in a
+              more data-driven way."
+            </p>
+            <ul>
+              <li>Create your account in a few steps</li>
+              <li>Start managing users and products faster</li>
+              <li>Access analytics and updates in one place</li>
+            </ul>
+          </div>
+          <div class="auth-form-panel">
+            <p class="auth-return-link"><a href="index.html">Back to landing page</a></p>
+            <h2>User Signup</h2>
+            <form id="signupForm" novalidate>
+              <div class="form-group">
+                <label for="email" class="form-label">Email</label>
+                <input id="email" name="email" type="email" class="form-control" placeholder="you@example.com" />
+              </div>
+              <div class="form-group">
+                <label for="password" class="form-label">Password</label>
+                <input id="password" name="password" type="password" class="form-control" placeholder="Create password" />
+              </div>
+              <div class="form-group">
+                <label for="confirmPassword" class="form-label">Confirm Password</label>
+                <input
+                  id="confirmPassword"
+                  name="confirmPassword"
+                  type="password"
+                  class="form-control"
+                  placeholder="Re-enter password"
+                />
+              </div>
+              <button type="submit" class="btn btn-secondary">Signup</button>
+              <p class="feedback hidden" id="signupFeedback"></p>
+            </form>
+            <p class="auth-footer">
+              Already registered?
+              <a href="login.html" class="btn-link">Login here</a>
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="assets/js/signup.js"></script>
+  </body>
+</html>

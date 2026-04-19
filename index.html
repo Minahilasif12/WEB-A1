@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PulseOps Admin | Landing</title>
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <script>
+      (function () {
+        try {
+          var settings = JSON.parse(localStorage.getItem("adminSettings") || "{}");
+          if (settings.darkMode) {
+            document.documentElement.classList.add("dark-mode");
+          }
+        } catch (error) {
+          console.warn("Theme could not be loaded", error);
+        }
+      })();
+    </script>
+  </head>
+  <body class="page-bg">
+    <header class="landing-nav">
+      <div class="container">
+        <a class="brand" href="index.html">Pulse<span>Ops</span></a>
+        <nav class="nav-links">
+          <a href="#features" class="nav-item">What We Do</a>
+          <a href="#features" class="nav-item">Blog</a>
+          <a href="#features" class="nav-item">Podcast</a>
+          <a href="#features" class="nav-item">Careers</a>
+          <a href="login.html" class="btn btn-outline" id="loginNavBtn">Login</a>
+          <a href="signup.html" class="btn btn-primary" id="signupNavBtn">Signup</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <h1 class="hero-title">Run your business dashboard with fast, data-driven workflows</h1>
+            <p class="hero-text">
+              PulseOps helps your team manage users, products, analytics, notifications,
+              and settings from one modern admin workspace.
+            </p>
+            <div class="hero-actions">
+              <a href="login.html" class="btn btn-primary" id="heroLoginBtn">Login</a>
+              <a href="signup.html" class="btn btn-secondary" id="heroSignupBtn">Create Account</a>
+              <a href="dashboard.html" class="btn btn-ghost hidden" id="heroDashboardBtn">Go to Dashboard</a>
+            </div>
+          </div>
+          <div class="hero-media">
+            <h3>Everything Your Team Needs</h3>
+            <p>
+              Stay in control with clear insights, quick actions, and smooth workflows built
+              for day-to-day operations.
+            </p>
+            <div class="hero-chip-grid">
+              <div class="hero-chip">
+                <strong><span id="landingUsersCount">0</span> Users</strong>
+                <p>Active user profiles</p>
+              </div>
+              <div class="hero-chip">
+                <strong><span id="landingProductsCount">0</span> Products</strong>
+                <p>Items in your catalog</p>
+              </div>
+              <div class="hero-chip">
+                <strong><span id="landingNotificationsCount">0</span> Alerts</strong>
+                <p>Recent team updates</p>
+              </div>
+              <div class="hero-chip">
+                <strong>8+ Pages</strong>
+                <p>Responsive desktop and mobile UI</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="trust-strip">
+        <div class="container trust-grid">
+          <article class="trust-item">
+            <h4>Meta Partner</h4>
+            <p>Facebook Premier Agency Partner</p>
+          </article>
+          <article class="trust-item">
+            <h4>Google Endorsed</h4>
+            <p>Growth and marketing certification</p>
+          </article>
+          <article class="trust-item">
+            <h4>$100M+</h4>
+            <p>Annual digital ad spend</p>
+          </article>
+          <article class="trust-item">
+            <h4>15+</h4>
+            <p>Years of advertising experience</p>
+          </article>
+        </div>
+        <div class="container">
+          <p class="logo-wall-title">Trusted By</p>
+          <div class="logo-wall" aria-label="Partner logos">
+            <span class="logo-badge"><img src="https://cdn.simpleicons.org/meta/0866FF" alt="Meta logo" /></span>
+            <span class="logo-badge"><img src="https://cdn.simpleicons.org/google/4285F4" alt="Google logo" /></span>
+            <span class="logo-badge"><img src="https://cdn.simpleicons.org/tesla/CC0000" alt="Tesla logo" /></span>
+            <span class="logo-badge"><img src="https://cdn.simpleicons.org/spotify/1DB954" alt="Spotify logo" /></span>
+            <span class="logo-badge"><img src="https://cdn.simpleicons.org/stripe/635BFF" alt="Stripe logo" /></span>
+            <span class="logo-badge"><img src="https://cdn.simpleicons.org/github/181717" alt="GitHub logo" /></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="features" id="features">
+        <div class="container">
+          <h2 class="section-title">Core Features</h2>
+          <p class="section-lead">
+            Powerful tools to manage operations, monitor performance, and keep your team aligned.
+          </p>
+          <div class="feature-grid">
+            <article class="feature-card">
+              <h3>Secure Access Flow</h3>
+              <p>
+                Simple signup and login experience with protected sections for authorized users.
+              </p>
+            </article>
+            <article class="feature-card">
+              <h3>People and Inventory Management</h3>
+              <p>
+                Add, edit, remove, search, filter, and sort your users and products with ease.
+              </p>
+            </article>
+            <article class="feature-card">
+              <h3>Live Insights and Alerts</h3>
+              <p>
+                Track performance with charts and manage notifications so nothing gets missed.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>PulseOps Admin Dashboard - Smart operations for modern teams.</p>
+        <nav class="footer-links" aria-label="Footer links">
+          <a href="index.html">Home</a>
+          <a href="login.html">Login</a>
+          <a href="signup.html">Signup</a>
+          <a href="dashboard.html">Dashboard</a>
+        </nav>
+        <p id="copyrightText"></p>
+      </div>
+    </footer>
+
+    <script type="module" src="assets/js/landing.js"></script>
+  </body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PulseOps Admin | Notifications</title>
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <script>
+      (function () {
+        try {
+          var settings = JSON.parse(localStorage.getItem("adminSettings") || "{}");
+          if (settings.darkMode) {
+            document.documentElement.classList.add("dark-mode");
+          }
+        } catch (error) {
+          console.warn("Theme could not be loaded", error);
+        }
+      })();
+    </script>
+  </head>
+  <body class="app-page" data-page="notifications">
+    <div class="app-shell">
+      <aside class="sidebar js-sidebar">
+        <div class="sidebar-brand">PulseOps Admin</div>
+        <button class="sidebar-close js-sidebar-close" aria-label="Close navigation">X</button>
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" data-nav="dashboard">Dashboard</a>
+          <a href="users.html" data-nav="users">Users</a>
+          <a href="products.html" data-nav="products">Products</a>
+          <a href="analytics.html" data-nav="analytics">Analytics</a>
+          <a href="notifications.html" data-nav="notifications">Notifications</a>
+          <a href="settings.html" data-nav="settings">Settings</a>
+          <a href="index.html">Landing Page</a>
+        </nav>
+        <p class="sidebar-note">Mark notifications as read or delete them.</p>
+      </aside>
+
+      <div class="content-shell">
+        <header class="topbar">
+          <button class="menu-toggle js-menu-toggle" aria-label="Open navigation">Menu</button>
+          <div class="title-group">
+            <h1>Notifications</h1>
+            <p>Review important updates and stay in sync with your team.</p>
+          </div>
+          <div class="topbar-actions">
+            <span class="badge js-current-user">Guest</span>
+            <button class="btn btn-ghost js-logout">Logout</button>
+          </div>
+        </header>
+
+        <main class="page-content notifications-page-content">
+          <section class="panel notifications-panel">
+            <h3>Notification Center</h3>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.8rem">
+              <button class="btn btn-ghost" id="markAllReadBtn" type="button">Mark all as read</button>
+              <button class="btn btn-secondary" id="addMockNotificationBtn" type="button">Add Notification</button>
+            </div>
+            <div id="notificationsList" class="notifications-list"></div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script type="module" src="assets/js/notifications.js"></script>
+  </body>
+</html>

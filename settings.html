@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PulseOps Admin | Settings</title>
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <script>
+      (function () {
+        try {
+          var settings = JSON.parse(localStorage.getItem("adminSettings") || "{}");
+          if (settings.darkMode) {
+            document.documentElement.classList.add("dark-mode");
+          }
+        } catch (error) {
+          console.warn("Theme could not be loaded", error);
+        }
+      })();
+    </script>
+  </head>
+  <body class="app-page" data-page="settings">
+    <div class="app-shell">
+      <aside class="sidebar js-sidebar">
+        <div class="sidebar-brand">PulseOps Admin</div>
+        <button class="sidebar-close js-sidebar-close" aria-label="Close navigation">X</button>
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" data-nav="dashboard">Dashboard</a>
+          <a href="users.html" data-nav="users">Users</a>
+          <a href="products.html" data-nav="products">Products</a>
+          <a href="analytics.html" data-nav="analytics">Analytics</a>
+          <a href="notifications.html" data-nav="notifications">Notifications</a>
+          <a href="settings.html" data-nav="settings">Settings</a>
+          <a href="index.html">Landing Page</a>
+        </nav>
+        <p class="sidebar-note">Manage profile details, password, and appearance preferences.</p>
+      </aside>
+
+      <div class="content-shell">
+        <header class="topbar">
+          <button class="menu-toggle js-menu-toggle" aria-label="Open navigation">Menu</button>
+          <div class="title-group">
+            <h1>Settings</h1>
+            <p>Save profile preferences locally in the browser.</p>
+          </div>
+          <div class="topbar-actions">
+            <span class="badge js-current-user">Guest</span>
+            <button class="btn btn-ghost js-logout">Logout</button>
+          </div>
+        </header>
+
+        <main class="page-content">
+          <section class="settings-grid">
+            <article class="panel">
+              <h3>Profile</h3>
+              <form id="profileForm" novalidate>
+                <div class="form-group">
+                  <label for="settingName" class="form-label">Name</label>
+                  <input id="settingName" class="form-control" type="text" placeholder="Your full name" />
+                </div>
+                <div class="form-group">
+                  <label for="settingEmail" class="form-label">Email</label>
+                  <input id="settingEmail" class="form-control" type="email" placeholder="you@example.com" />
+                </div>
+                <button type="submit" class="btn btn-primary">Save Profile</button>
+                <p class="feedback hidden" id="profileFeedback"></p>
+              </form>
+            </article>
+
+            <article class="panel">
+              <h3>Password Change</h3>
+              <form id="passwordForm" novalidate>
+                <div class="form-group">
+                  <label for="newPassword" class="form-label">New Password</label>
+                  <input id="newPassword" class="form-control" type="password" placeholder="Enter new password" />
+                </div>
+                <div class="form-group">
+                  <label for="confirmNewPassword" class="form-label">Confirm Password</label>
+                  <input id="confirmNewPassword" class="form-control" type="password" placeholder="Confirm new password" />
+                </div>
+                <button type="submit" class="btn btn-secondary">Update Password</button>
+                <p class="feedback hidden" id="passwordFeedback"></p>
+              </form>
+            </article>
+          </section>
+
+          <section class="panel" style="margin-top: 1rem; max-width: 420px">
+            <h3>Appearance</h3>
+            <div class="toggle-row">
+              <div>
+                <strong>Dark mode</strong>
+                <p class="muted">Apply a saved theme preference on all pages.</p>
+              </div>
+              <label class="switch" for="darkModeToggle">
+                <input type="checkbox" id="darkModeToggle" />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <p class="feedback hidden" id="appearanceFeedback"></p>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script type="module" src="assets/js/settings.js"></script>
+  </body>
+</html>

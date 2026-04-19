@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PulseOps Admin | Dashboard</title>
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <script>
+      (function () {
+        try {
+          var settings = JSON.parse(localStorage.getItem("adminSettings") || "{}");
+          if (settings.darkMode) {
+            document.documentElement.classList.add("dark-mode");
+          }
+        } catch (error) {
+          console.warn("Theme could not be loaded", error);
+        }
+      })();
+    </script>
+  </head>
+  <body class="app-page" data-page="dashboard">
+    <div class="app-shell">
+      <aside class="sidebar js-sidebar">
+        <div class="sidebar-brand">PulseOps Admin</div>
+        <button class="sidebar-close js-sidebar-close" aria-label="Close navigation">X</button>
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" data-nav="dashboard">Dashboard</a>
+          <a href="users.html" data-nav="users">Users</a>
+          <a href="products.html" data-nav="products">Products</a>
+          <a href="analytics.html" data-nav="analytics">Analytics</a>
+          <a href="notifications.html" data-nav="notifications">Notifications</a>
+          <a href="settings.html" data-nav="settings">Settings</a>
+          <a href="index.html">Landing Page</a>
+        </nav>
+        <p class="sidebar-note">Track performance and manage daily operations in one place.</p>
+      </aside>
+
+      <div class="content-shell">
+        <header class="topbar">
+          <button class="menu-toggle js-menu-toggle" aria-label="Open navigation">Menu</button>
+          <div class="title-group">
+            <h1>Dashboard</h1>
+            <p>Overview of users, products, orders, and revenue.</p>
+          </div>
+          <div class="topbar-actions">
+            <span class="badge js-current-user">Guest</span>
+            <button class="btn btn-ghost js-logout">Logout</button>
+          </div>
+        </header>
+
+        <main class="page-content">
+          <section class="stats-grid">
+            <article class="stat-card">
+              <p>Total Users</p>
+              <h2 class="stat-value" id="totalUsers">0</h2>
+            </article>
+            <article class="stat-card">
+              <p>Total Orders</p>
+              <h2 class="stat-value" id="totalOrders">0</h2>
+            </article>
+            <article class="stat-card">
+              <p>Revenue</p>
+              <h2 class="stat-value" id="totalRevenue">$0</h2>
+            </article>
+          </section>
+
+          <section class="kpi-grid">
+            <article class="kpi-card kpi-blue">
+              <p>Active Users</p>
+              <h3 id="activeUsers">0</h3>
+            </article>
+            <article class="kpi-card kpi-orange">
+              <p>Stock Alerts</p>
+              <h3 id="stockAlerts">0</h3>
+            </article>
+            <article class="kpi-card kpi-purple">
+              <p>Unread Alerts</p>
+              <h3 id="unreadAlerts">0</h3>
+            </article>
+            <article class="kpi-card kpi-green">
+              <p>Avg Order Value</p>
+              <h3 id="avgOrderValue">$0</h3>
+            </article>
+          </section>
+
+          <section class="panel-grid">
+            <article class="panel">
+              <h3>Monthly Revenue Trend</h3>
+              <canvas id="revenueChart" height="130"></canvas>
+            </article>
+            <article class="panel">
+              <h3>Recent Activity</h3>
+              <div id="recentActivity"></div>
+            </article>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="module" src="assets/js/dashboard.js"></script>
+  </body>
+</html>
